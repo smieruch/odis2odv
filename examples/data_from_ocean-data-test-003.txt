@@ -1,0 +1,34 @@
+//<Encoding>UTF-8</Encoding>
+//<Version>ODV Spreadsheet V4.8</Version>
+//<Creator>smieruch@bgeo04l004</Creator>
+//<CreateTime>2026-11-27T15:13:43</CreateTime>
+//<Software>Ocean Data View 5.8.3.4 - 64 bit (Linux)</Software>
+//<Source>/home/smieruch/tmp/ocean-data-test-003.odv</Source>
+//<SourceLastModified>2026-11-27T15:12:26</SourceLastModified>
+//<View>AllStationsMap</View>
+//<DataField>Ocean</DataField>
+//<DataType>Profiles</DataType>
+//<Description>Spreadsheet import data</Description>
+//
+//<MetaVariable>label="Cruise" var_type="METACRUISE" value_type="INDEXED_TEXT" qf_schema="ODV" significant_digits="0" comment=""</MetaVariable>
+//<MetaVariable>label="Station" var_type="METASTATION" value_type="TEXT:21" qf_schema="ODV" significant_digits="0" comment=""</MetaVariable>
+//<MetaVariable>label="Type" var_type="METATYPE" value_type="TEXT:2" qf_schema="ODV" significant_digits="0" comment=""</MetaVariable>
+//<MetaVariable>label="Longitude [degrees_east]" var_type="METALONGITUDE" value_type="FLOAT" qf_schema="ODV" significant_digits="3" comment=""</MetaVariable>
+//<MetaVariable>label="Latitude [degrees_north]" var_type="METALATITUDE" value_type="FLOAT" qf_schema="ODV" significant_digits="3" comment=""</MetaVariable>
+//<MetaVariable>label="Project Name" var_type="METAPROJECT" value_type="INDEXED_TEXT" qf_schema="ODV" significant_digits="0" comment=""</MetaVariable>
+//<MetaVariable>label="Principal Investigator" var_type="METABASIC" value_type="INDEXED_TEXT" qf_schema="ODV" significant_digits="0" comment=""</MetaVariable>
+//
+//<DataVariable>label="Pressure (original) [decibar]" value_type="FLOAT" qf_schema="ODV" significant_digits="2" is_primary_variable="T" comment="" key_variable=""</DataVariable>
+//<DataVariable>label="Temperature (original) [degrees_Celsius]" value_type="FLOAT" qf_schema="ODV" significant_digits="3" is_primary_variable="F" comment="" key_variable=""</DataVariable>
+//<DataVariable>label="Practical Salinity (original) [psu]" value_type="FLOAT" qf_schema="ODV" significant_digits="3" is_primary_variable="F" comment="" key_variable=""</DataVariable>
+//
+Cruise	Station	Type	yyyy-mm-ddThh:mm:ss.sss	Longitude [degrees_east]	Latitude [degrees_north]	Project Name	Principal Investigator	Pressure (original) [decibar]	QF	Temperature (original) [degrees_Celsius]	STANDARD_DEV	QF	Practical Salinity (original) [psu]	QF	QV:ODV:SAMPLE
+1902798	19	B	2026-02-16T09:11:00	-25.084900	44.47179	Argo WHOI	SUSAN WIJFFELS, STEVEN JAYNE, PELLE ROBBINS	1.04	1	13.873	0.00200	1	35.856	1	1
+1902798	19	B	2026-02-16T09:11:00	-25.084900	44.47179	Argo WHOI	SUSAN WIJFFELS, STEVEN JAYNE, PELLE ROBBINS	2	1	13.874	0.00200	1	35.857	1	1
+1902798	19	B	2026-02-16T09:11:00	-25.084900	44.47179	Argo WHOI	SUSAN WIJFFELS, STEVEN JAYNE, PELLE ROBBINS	3.08	1	13.874	0.00200	1	35.856	1	1
+1902798	19	B	2026-02-16T09:11:00	-25.084900	44.47179	Argo WHOI	SUSAN WIJFFELS, STEVEN JAYNE, PELLE ROBBINS	4.04	1	13.874	0.00200	1	35.855	1	1
+1902798	19	B	2026-02-16T09:11:00	-25.084900	44.47179	Argo WHOI	SUSAN WIJFFELS, STEVEN JAYNE, PELLE ROBBINS	5	1	13.874	0.00200	1	35.856	1	1
+1902798	19	B	2026-02-16T09:11:00	-25.084900	44.47179	Argo WHOI	SUSAN WIJFFELS, STEVEN JAYNE, PELLE ROBBINS	6.04	1	13.874	0.00200	1	35.857	1	1
+1902798	19	B	2026-02-16T09:11:00	-25.084900	44.47179	Argo WHOI	SUSAN WIJFFELS, STEVEN JAYNE, PELLE ROBBINS	7.04	1	13.875	0.00200	1	35.857	1	1
+1902798	19	B	2026-02-16T09:11:00	-25.084900	44.47179	Argo WHOI	SUSAN WIJFFELS, STEVEN JAYNE, PELLE ROBBINS	7.96	1	13.875	0.00200	1	35.858	1	1
+1902798	19	B	2026-02-16T09:11:00	-25.084900	44.47179	Argo WHOI	SUSAN WIJFFELS, STEVEN JAYNE, PELLE ROBBINS	8.96	1	13.875	0.00200	1	35.859	1	1

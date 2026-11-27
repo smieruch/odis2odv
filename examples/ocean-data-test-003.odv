@@ -1,0 +1,34 @@
+
+[General]
+CollectionFormat = ODVCF6
+DataField = Ocean
+DataType = Profiles
+Description = Spreadsheet import data
+NumberOfMetaVariables = 16
+NumberOfVariables = 3
+PrimaryVariableIndex = 1
+SampleQualityFlagSchema = ODV
+StationQualityFlagSchema = ODV
+
+[Meta Variables]
+0001 = Cruise;;INDEXED_TEXT;4;0;0;ODV;METACRUISE;
+0002 = Station;;TEXT;21;0;0;ODV;METASTATION;
+0003 = Type;;TEXT;2;0;0;ODV;METATYPE;
+0004 = Longitude;degrees_east;FLOAT;4;3;0;ODV;METALONGITUDE;
+0005 = Latitude;degrees_north;FLOAT;4;3;0;ODV;METALATITUDE;
+0006 = Year;;SHORT;2;0;0;ODV;METAYEAR;
+0007 = Month;;BYTE;1;0;0;ODV;METAMONTH;
+0008 = Day;;BYTE;1;0;0;ODV;METADAY;
+0009 = Hour;;BYTE;1;0;0;ODV;METAHOUR;
+0010 = Minute;;BYTE;1;0;0;ODV;METAMINUTE;
+0011 = Second;;FLOAT;4;0;0;ODV;METASECOND;
+0012 = Accession Number;;UNSIGNED_INTEGER;4;0;0;ODV;METAACCESSIONNUMBER;
+0013 = PrimaryVarMin;;FLOAT;4;2;0;ODV;METAPRIMVARMIN;
+0014 = PrimaryVarMax;;FLOAT;4;2;0;ODV;METAPRIMVARMAX;
+0015 = Project Name;;INDEXED_TEXT;4;0;0;ODV;METAPROJECT;
+0016 = Principal Investigator;;INDEXED_TEXT;4;0;0;ODV;METABASIC;
+
+[Variables]
+0001 = Pressure (original);decibar;FLOAT;4;2;0;ODV;BASIC;
+0002 = Temperature (original);degrees_Celsius;FLOAT;4;3;0;ODV;BASIC;
+0003 = Practical Salinity (original);psu;FLOAT;4;3;0;ODV;BASIC;

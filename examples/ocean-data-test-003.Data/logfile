@@ -1,0 +1,3 @@
+2026-11-27T15:18:34	smieruch@bgeo04l004	CREATE
+2026-11-27T15:18:35	smieruch@bgeo04l004	IMPORT	1 station(s) imported from /home/smieruch/tmp/data_from_ocean-data-test-003.txt (last modified: 2026-11-27T15:17:58 | byte size: 3643 | MD5: b361785c2e3a75b8d04387ac446b150b)
+2026-11-27T15:20:45	smieruch@bgeo04l004	RENAMECOLLECTION	/home/smieruch/tmp/data_from_ocean-data-test-003.odv -> /home/smieruch/tmp/ocean-data-test-003.odv

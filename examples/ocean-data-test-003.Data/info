@@ -1,0 +1,17 @@
+	-----File Import Start
+	
+	>>Collection:	/home/smieruch/tmp/data_from_ocean-data-test-003
+	
+	Variables:
+		1: Pressure (original) [decibar]	
+		2: Temperature (original) [degrees_Celsius]	
+		3: Practical Salinity (original) [psu]	
+	
+	ADD file: /home/smieruch/tmp/data_from_ocean-data-test-003.txt
+	1 station(s) processed successfully; 0 station(s) failed.
+	
+	
+	-----File Import End
+	
+	
+	IMPORT FILE SUMMARY: Total=1	Used=1	Errors=0	Warnings=0

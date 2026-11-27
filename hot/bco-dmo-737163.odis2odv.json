@@ -3,10 +3,9 @@
     "@vocab": "https://schema.org/"
   },
   "@type": "Dataset",
-  "@id": "https://www.bco-dmo.org/dataset/737163#odis2odv",
-  "identifier": "https://www.bco-dmo.org/dataset/737163",
-  "url": "https://www.bco-dmo.org/dataset/737163",
-  "sameAs": "https://doi.org/10.26008/1912/bco-dmo.737163.5",
+  "@id": "https://hahana.soest.hawaii.edu/FTP/hot/primary_production/odis#odis2odv",
+  "identifier": "https://hahana.soest.hawaii.edu/FTP/hot/primary_production/odis",
+  "url": "https://hahana.soest.hawaii.edu/FTP/hot/primary_production/odis",
   "name": "Primary productivity measurements for the Hawaii Ocean Time-series (HOT) program from October 1988 to December 2024 at Station ALOHA",
   "description": "Primary productivity measurements from the Hawaii Ocean Time-series (HOT) program from 1988 through 2024. The 14C-radiotracer method was used to measure the assimilation of dissolved inorganic carbon (DIC) by phytoplankton as an estimate of the rate of photosynthetic production of organic matter in the euphotic zone.",
   "keywords": [
@@ -16,8 +15,7 @@
     "primary productivity",
     "14C",
     "ODV-compatible",
-    "ODIS",
-    "BCO-DMO"
+    "ODIS"
   ],
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "version": "5",
@@ -315,7 +313,7 @@
   "variableMeasured": [
     {
       "@type": "PropertyValue",
-      "name": "Cruise_num",
+      "name": "Crs",
       "additionalProperty": [
         {
           "@type": "PropertyValue",
@@ -327,7 +325,7 @@
     },
     {
       "@type": "PropertyValue",
-      "name": "HOT_ID",
+      "name": "Crs",
       "additionalProperty": [
         {
           "@type": "PropertyValue",
