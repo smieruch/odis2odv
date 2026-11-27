@@ -258,7 +258,12 @@
           "@type": "PropertyValue",
           "name": "role",
           "value": "data"
-        }
+        },
+	{
+          "@type": "PropertyValue",
+          "name": "significantDigits",
+          "value": "3"
+        }      
       ]
     },
     {
