@@ -1,0 +1,268 @@
+{
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "@id": "https://portal.medin.org.uk/?details&tpc=006_abe1ef59bd875f27a0ec44a07cf1c019",
+    "identifier": "abe1ef59bd875f27a0ec44a07cf1c019",
+    "url": "https://portal.medin.org.uk/?details&tpc=006_abe1ef59bd875f27a0ec44a07cf1c019",
+    "name": "The oceanographic dataset collected during the research cruise identified as 0406S on board the FRV Scotia",
+    "description": "The dataset comprises 72 hydrographic data profiles, collected by a conductivity-temperature-depth (CTD) sensor package, from across the Inner Seas off the West Coast of Scotland, Irish Sea, St. George's Channel and the North East Atlantic Ocean (limit 40W) areas specifically from the north of Scotland down to the waters surrounding Northern Ireland and the Isle of Man. The data was collected during March of 2006. A complete list of all data parameters are described by the SeaDataNet Parameter Discovery Vocabulary (PDV) keywords assigned in this metadata record. The data were collected by the Fisheries Research Services Aberdeen Marine Laboratory.",
+    "includedInDataCatalog": {
+        "@id": "https://portal.medin.org.uk/portal/json-ld/catalog.jsonld"
+    },
+    "conditionsOfAccess": [
+        ": No limitations apply",
+        ": Data are freely available to all following agreement to the terms and conditions of the British Oceanographic Data Centre Data Licence. The licence terms and conditions are available via https://www.bodc.ac.uk/data/documents/nodb/267795/",
+        ": Usage restrictions are specified in the terms of the licence"
+    ],
+    "distribution": [
+        {
+            "@type": "DataDownload",
+            "name": "BODC online data delivery service",
+            "description": "Access the BODC 'all data series' National Oceanographic Database data delivery service; pre-filtered for the FRV Scotia Cruise 0406S data collection",
+            "contentUrl": "https://www.bodc.ac.uk/data/bodc_database/nodb/cruise/7253/"
+        }
+    ],
+    "temporalCoverage": "2006-03-12/2006-03-30",
+    "keywords": [
+        {
+            "@type": "DefinedTerm",
+            "identifier": "http://vocab.nerc.ac.uk/collection/P02/current/PSAL/",
+            "inDefinedTermSet": "http://vocab.nerc.ac.uk/collection/P02/current/",
+            "termCode": "PSAL",
+            "name": "Salinity of the water column"
+        },
+        {
+            "@type": "DefinedTerm",
+            "identifier": "http://vocab.nerc.ac.uk/collection/P02/current/CNDC/",
+            "inDefinedTermSet": "http://vocab.nerc.ac.uk/collection/P02/current/",
+            "termCode": "CNDC",
+            "name": "Electrical conductivity of the water column"
+        },
+        {
+            "@type": "DefinedTerm",
+            "identifier": "http://vocab.nerc.ac.uk/collection/P02/current/SIGT/",
+            "inDefinedTermSet": "http://vocab.nerc.ac.uk/collection/P02/current/",
+            "termCode": "SIGT",
+            "name": "Density of the water column"
+        },
+        {
+            "@type": "DefinedTerm",
+            "identifier": "http://vocab.nerc.ac.uk/collection/P02/current/TEMP/",
+            "inDefinedTermSet": "http://vocab.nerc.ac.uk/collection/P02/current/",
+            "termCode": "TEMP",
+            "name": "Temperature of the water column"
+        },
+        {
+            "@type": "DefinedTerm",
+            "identifier": "http://vocab.nerc.ac.uk/collection/P02/current/AHGT/",
+            "inDefinedTermSet": "http://vocab.nerc.ac.uk/collection/P02/current/",
+            "termCode": "AHGT",
+            "name": "Vertical spatial coordinates"
+        },
+        {
+            "@type": "DefinedTerm",
+            "identifier": "http://vocab.nerc.ac.uk/collection/L13/current/NS/",
+            "inDefinedTermSet": "http://vocab.nerc.ac.uk/collection/L13/current/",
+            "termCode": "NS",
+            "name": "water column boundary layer"
+        },
+        {
+            "@type": "DefinedTerm",
+            "identifier": "http://vocab.nerc.ac.uk/collection/L13/current/U1/",
+            "inDefinedTermSet": "http://vocab.nerc.ac.uk/collection/L13/current/",
+            "termCode": "U1",
+            "name": "upper epipelagic water column"
+        },
+        {
+            "@type": "DefinedTerm",
+            "identifier": "http://vocab.nerc.ac.uk/collection/L13/current/WC/",
+            "inDefinedTermSet": "http://vocab.nerc.ac.uk/collection/L13/current/",
+            "termCode": "WC",
+            "name": "water column"
+        },
+        {
+            "@type": "DefinedTerm",
+            "identifier": "http://vocab.nerc.ac.uk/collection/L13/current/MW/",
+            "inDefinedTermSet": "http://vocab.nerc.ac.uk/collection/L13/current/",
+            "termCode": "MW",
+            "name": "mesopelagic water column"
+        },
+        {
+            "@type": "DefinedTerm",
+            "identifier": "http://vocab.nerc.ac.uk/collection/L13/current/U2/",
+            "inDefinedTermSet": "http://vocab.nerc.ac.uk/collection/L13/current/",
+            "termCode": "U2",
+            "name": "epipelagic water column"
+        },
+        {
+            "@type": "DefinedTerm",
+            "identifier": "http://vocab.nerc.ac.uk/collection/N01/current/NDGO0001/",
+            "inDefinedTermSet": "http://vocab.nerc.ac.uk/collection/N01/current/",
+            "termCode": "NDGO0001",
+            "name": "Marine Environmental Data and Information Network"
+        },
+        {
+            "@type": "DefinedTerm",
+            "identifier": "http://vocab.nerc.ac.uk/collection/N01/current/NDGO0003/",
+            "inDefinedTermSet": "http://vocab.nerc.ac.uk/collection/N01/current/",
+            "termCode": "NDGO0003",
+            "name": "Natural Environment Research Council Designated Data Centres"
+        },
+        {
+            "@type": "DefinedTerm",
+            "identifier": "http://vocab.nerc.ac.uk/collection/P22/current/28/",
+            "inDefinedTermSet": "http://vocab.nerc.ac.uk/collection/P22/current/",
+            "termCode": "28",
+            "name": "Oceanographic geographical features"
+        },
+        {
+            "@type": "DefinedTerm",
+            "identifier": "http://vocab.nerc.ac.uk/collection/P22/current/1/",
+            "inDefinedTermSet": "http://vocab.nerc.ac.uk/collection/P22/current/",
+            "termCode": "1",
+            "name": "Coordinate reference systems"
+        },
+        {
+            "@type": "DefinedTerm",
+            "identifier": "http://vocab.nerc.ac.uk/collection/P22/current/10/",
+            "inDefinedTermSet": "http://vocab.nerc.ac.uk/collection/P22/current/",
+            "termCode": "10",
+            "name": "Elevation"
+        }
+    ],
+    "spatialCoverage": {
+        "@type": "Place",
+        "geo": {
+            "@type": "GeoShape",
+            "box": "53.7325 -10.0783 59.7558 -3.6397"
+        },
+        "name": [
+            {
+                "@type": "DefinedTerm",
+                "identifier": "http://vocab.nerc.ac.uk/collection/C19/current/1_3/",
+                "inDefinedTermSet": "http://vocab.nerc.ac.uk/collection/C19/current/",
+                "termCode": "1_3",
+                "name": "Inner Seas off the West Coast of Scotland"
+            },
+            {
+                "@type": "DefinedTerm",
+                "identifier": "http://vocab.nerc.ac.uk/collection/C19/current/1_4/",
+                "inDefinedTermSet": "http://vocab.nerc.ac.uk/collection/C19/current/",
+                "termCode": "1_4",
+                "name": "Irish Sea"
+            }
+        ],
+        "additionalProperty": [
+            {
+                "@type": "PropertyValue",
+                "propertyID": "urn:ogc:def:cs:EPSG::6498",
+                "value": "urn:ogc:def:crs:EPSG:6498"
+            }
+        ]
+    },
+    "author": [
+        {
+            "@type": "Organization",
+            "name": "Fisheries Research Services, Aberdeen Marine Laboratory",
+            "description": "owner",
+            "email": "inapplicable",
+            "telephone": "+44 (0)1224 876544",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "PO Box 101, Victoria Road",
+                "postalCode": "AB11 9DB",
+                "addressLocality": "Aberdeen",
+                "addressRegion": "Aberdeenshire",
+                "addressCountry": "United Kingdom"
+            }
+        }
+    ],
+    "maintainer": [
+        {
+            "@type": "Organization",
+            "name": "British Oceanographic Data Centre",
+            "description": "custodian",
+            "email": "enquiries@bodc.ac.uk",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Joseph Proudman Building, 6 Brownlow Street",
+                "postalCode": "L3 5DA",
+                "addressLocality": "Liverpool",
+                "addressRegion": "Merseyside",
+                "addressCountry": "United Kingdom"
+            }
+        }
+    ],
+    "producer": [
+        {
+            "@type": "Organization",
+            "name": "Fisheries Research Services, Aberdeen Marine Laboratory",
+            "description": "originator",
+            "email": "inapplicable",
+            "telephone": "+44 (0)1224 876544",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "PO Box 101, Victoria Road",
+                "postalCode": "AB11 9DB",
+                "addressLocality": "Aberdeen",
+                "addressRegion": "Aberdeenshire",
+                "addressCountry": "United Kingdom"
+            }
+        }
+    ],
+    "publisher": [
+        {
+            "@type": "Organization",
+            "name": "British Oceanographic Data Centre",
+            "description": "pointOfContact",
+            "email": "enquiries@bodc.ac.uk",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Joseph Proudman Building, 6 Brownlow Street",
+                "postalCode": "L3 5DA",
+                "addressLocality": "Liverpool",
+                "addressRegion": "Merseyside",
+                "addressCountry": "United Kingdom"
+            }
+        }
+    ],
+    "provider": [
+        {
+            "@type": "Organization",
+            "name": "British Oceanographic Data Centre",
+            "description": "distributor",
+            "email": "enquiries@bodc.ac.uk",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Joseph Proudman Building, 6 Brownlow Street",
+                "postalCode": "L3 5DA",
+                "addressLocality": "Liverpool",
+                "addressRegion": "Merseyside",
+                "addressCountry": "United Kingdom"
+            }
+        }
+    ],
+    "creator": [
+        {
+            "@type": "Organization",
+            "name": "Fisheries Research Services, Aberdeen Marine Laboratory",
+            "description": "owner",
+            "email": "inapplicable",
+            "telephone": "+44 (0)1224 876544",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "PO Box 101, Victoria Road",
+                "postalCode": "AB11 9DB",
+                "addressLocality": "Aberdeen",
+                "addressRegion": "Aberdeenshire",
+                "addressCountry": "United Kingdom"
+            }
+        }
+    ],
+    "sdPublisher": {
+        "@type": "Organization",
+        "url": "https://portal.medin.org.uk/portal/",
+        "name": "Marine Environmental Data and Information Network (MEDIN)",
+        "description": "The MEDIN portal contains information about 19825 marine datasets from over 600 UK organisations. Metadata are an enduring resource and contact details are publicly available for a long time. \r\n\t\tPlease contact us (enquiries@medin.org.uk) if you find your contact details on the MEDIN portal and do not consent to this. \r\n\t\tYou can now use our GitHub repository to report issues or access related documents. Metadata records are updated daily and were last updated 2026-12-10. Record deletion takes place weekly and the latest occurred 2026-12-06."
+    }
+}

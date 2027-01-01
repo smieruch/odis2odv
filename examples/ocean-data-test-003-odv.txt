@@ -1,0 +1,27 @@
+//<Encoding>UTF-8</Encoding>
+//<Version>ODV Spreadsheet V4.8</Version>
+//<DataField>Ocean</DataField>
+//<DataType>Profiles</DataType>
+//
+//<MetaVariable>label="Cruise" var_type="METACRUISE" value_type="INDEXED_TEXT" qf_schema="ODV" significant_digits="0" comment="Argo float identifier used as the ODV cruise/platform identifier."</MetaVariable>
+//<MetaVariable>label="Station" var_type="METASTATION" value_type="TEXT:21" qf_schema="ODV" significant_digits="0" comment="Profile number used as the ODV station identifier."</MetaVariable>
+//<MetaVariable>label="Type" var_type="METATYPE" value_type="TEXT:2" qf_schema="ODV" significant_digits="0" comment=""</MetaVariable>
+//<MetaVariable>label="Longitude [degrees_east]" var_type="METALONGITUDE" value_type="FLOAT" qf_schema="ODV" significant_digits="3" comment="Longitude of the profile location. The original source unit is degrees east; the ODV target uses the compact unit label degrees_east."</MetaVariable>
+//<MetaVariable>label="Latitude [degrees_north]" var_type="METALATITUDE" value_type="FLOAT" qf_schema="ODV" significant_digits="3" comment="Latitude of the profile location. The original source unit is degrees north; the ODV target uses the compact unit label degrees_north."</MetaVariable>
+//<MetaVariable>label="Project Name" var_type="METAPROJECT" value_type="INDEXED_TEXT" qf_schema="ODV" significant_digits="0" comment="Name of the project associated with the profile data."</MetaVariable>
+//<MetaVariable>label="Principal Investigator" var_type="METABASIC" value_type="INDEXED_TEXT" qf_schema="ODV" significant_digits="0" comment="Principal investigator or investigators responsible for the data."</MetaVariable>
+//
+//<DataVariable>label="Pressure [dbar]" value_type="FLOAT" qf_schema="ODV" significant_digits="3" is_primary_variable="T" comment="Sea pressure of the profile observation. The original source unit is decibar; the ODV target uses the compact unit label dbar." key_variable=""</DataVariable>
+//<DataVariable>label="Temperature [degC]" value_type="FLOAT" qf_schema="ARGO" significant_digits="3" is_primary_variable="F" comment="Sea water temperature. The original source unit is degrees Celsius; the ODV target uses the compact unit label degC." key_variable=""</DataVariable>
+//<DataVariable>label="Practical Salinity [psu]" value_type="FLOAT" qf_schema="ODV" significant_digits="3" is_primary_variable="F" comment="Practical salinity of the profile observation. The original source unit is practical salinity units; the ODV target uses the compact unit label psu." key_variable=""</DataVariable>
+//
+Cruise	Station	Type	yyyy-mm-ddThh:mm:ss.sss	Longitude [degrees_east]	Latitude [degrees_north]	Project Name	Principal Investigator	Pressure [dbar]	Temperature [degC]	QF	STANDARD_DEV	Practical Salinity [psu]
+1902798	19	C	2026-02-16T09:11:00	-25.0849	44.47179	Argo WHOI	SUSAN WIJFFELS, STEVEN JAYNE, PELLE ROBBINS	1.04	13.873	1	0.002	35.855999
+1902798	19	C	2026-02-16T09:11:00	-25.0849	44.47179	Argo WHOI	SUSAN WIJFFELS, STEVEN JAYNE, PELLE ROBBINS	2	13.874	1	0.002	35.856998
+1902798	19	C	2026-02-16T09:11:00	-25.0849	44.47179	Argo WHOI	SUSAN WIJFFELS, STEVEN JAYNE, PELLE ROBBINS	3.08	13.874	1	0.002	35.855999
+1902798	19	C	2026-02-16T09:11:00	-25.0849	44.47179	Argo WHOI	SUSAN WIJFFELS, STEVEN JAYNE, PELLE ROBBINS	4.04	13.874	1	0.002	35.855
+1902798	19	C	2026-02-16T09:11:00	-25.0849	44.47179	Argo WHOI	SUSAN WIJFFELS, STEVEN JAYNE, PELLE ROBBINS	5	13.874	1	0.002	35.855999
+1902798	19	C	2026-02-16T09:11:00	-25.0849	44.47179	Argo WHOI	SUSAN WIJFFELS, STEVEN JAYNE, PELLE ROBBINS	6.04	13.874	1	0.002	35.856998
+1902798	19	C	2026-02-16T09:11:00	-25.0849	44.47179	Argo WHOI	SUSAN WIJFFELS, STEVEN JAYNE, PELLE ROBBINS	7.04	13.875	1	0.002	35.856998
+1902798	19	C	2026-02-16T09:11:00	-25.0849	44.47179	Argo WHOI	SUSAN WIJFFELS, STEVEN JAYNE, PELLE ROBBINS	7.96	13.875	1	0.002	35.858002
+1902798	19	C	2026-02-16T09:11:00	-25.0849	44.47179	Argo WHOI	SUSAN WIJFFELS, STEVEN JAYNE, PELLE ROBBINS	8.96	13.875	1	0.002	35.859001

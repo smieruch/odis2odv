@@ -86,7 +86,7 @@
       }
     },
     "additionalProperty": {
-      "description": "Dataset-level ODV collection metadata and source-table parsing metadata. Required entries: dataField, dataType, primaryVariableTargetColumn, columnSeparator, columnNameRow, and dataStartRow. columnNameRow and dataStartRow are 1-based row numbers. fillValue and timeZone are optional.",
+      "description": "Dataset-level ODV collection metadata and source-table parsing metadata. Required by the profile: dataField, dataType, primaryVariableTargetColumn, columnSeparator, columnNameRow, and dataStartRow. Row numbers are 1-based. fillValue, timeZone, and stationType are optional. A source mapping to Type wins; otherwise stationType supplies a constant B or C, with B as the converter fallback if stationType is omitted.",
       "type": "array",
       "items": {
         "$ref": "#/$defs/DatasetAdditionalProperty"
@@ -204,7 +204,7 @@
       ]
     },
     "variableMeasured": {
-      "description": "Column mapping list. Required ODV core target variables: Longitude and Latitude. Cruise, Station, and yyyy-mm-ddThh:mm:ss.sss are strongly recommended but optional. The ODV timestamp may be mapped directly or assembled from role=timeComponent columns. Type is optional.",
+      "description": "Column mapping list. Required core target variables: Longitude and Latitude. Cruise, Station, and yyyy-mm-ddThh:mm:ss.sss are strongly recommended but optional. A timestamp may be mapped directly or assembled from role=timeComponent columns (assembly is planned in the reference converter). Mapping Type is optional; the converter generates it from stationType or B when unmapped. Each explicit targetColumn must be unique across the dataset regardless of role or unit; this cross-entry rule is not enforced by this schema. Auxiliary columns immediately follow their related main variable (QF or STANDARD_DEV) and do not have their own ODV variable definitions.",
       "type": "array",
       "minItems": 1,
       "items": {
@@ -346,6 +346,7 @@
           "enum": [
             "dataField",
             "dataType",
+            "stationType",
             "primaryVariableTargetColumn",
             "columnSeparator",
             "fillValue",
@@ -439,6 +440,33 @@
           "if": {
             "properties": {
               "name": {
+                "const": "stationType"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string",
+                "enum": [
+                  "B",
+                  "C"
+                ],
+                "description": "Optional dataset-wide default for the ODV Type column: B (bottle measurement) or C (CTD measurement). An explicit source column mapped to Type takes precedence. If neither source mapping nor stationType is present, the converter generates Type with constant B."
+              }
+            },
+            "required": [
+              "value"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": {
                 "const": "primaryVariableTargetColumn"
               }
             },
@@ -450,7 +478,8 @@
             "properties": {
               "value": {
                 "type": "string",
-                "minLength": 1
+                "minLength": 1,
+                "description": "Exact bare targetColumn of the primary data variable (role=data). The corresponding DataVariable definition is marked is_primary_variable=T. The reference relationship must be checked across entries by converter-level validation."
               }
             },
             "required": [
@@ -507,7 +536,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Optional source missing-value marker. Non-empty marker normalization is a profile feature not yet implemented in the reference converter."
               }
             },
             "required": [
@@ -529,7 +559,7 @@
           "then": {
             "properties": {
               "value": {
-                "description": "Time zone used when assembling ODV timestamps from separate time components. Prefer IANA time zone names or UTC.",
+                "description": "Optional IANA time-zone identifier for source timestamps; normalization to UTC is a profile feature not yet implemented in the reference converter.",
                 "type": "string",
                 "minLength": 1
               }
@@ -590,7 +620,7 @@
       ]
     },
     "ColumnMapping": {
-      "description": "One mapping item for one source column. targetColumn defines the ODV variable name. For columns with a physical unit, unitText provides the concise human-readable unit name, unit defines the compact ODV output unit label, and unitID provides the persistent machine-readable unit identifier. These unit fields are optional and should be omitted when no physical unit applies. Auxiliary columns such as quality flags and standard deviations may instead refer to a related measured column.",
+      "description": "One mapping item for one source column. targetColumn defines the independent ODV variable name, unique across the dataset; the optional unit is appended to its ODV label. unitText provides the concise human-readable unit name, unit the compact ODV unit label, and unitID a persistent semantic identifier. Auxiliary columns use relatedColumn instead of an independent targetColumn. No numerical unit conversion is implied.",
       "type": "object",
       "required": [
         "@type",
@@ -607,11 +637,11 @@
           "minLength": 1
         },
         "description": {
-          "description": "Optional schema.org description of the measured variable. Use this field for human-readable parameter definitions, explanations, method notes, provider comments, and unit provenance or display conventions. For example, explain here when the original source notation differs from the compact ODV unit label. This is the preferred place for such explanations instead of overloading unitText or creating custom additionalProperty entries such as 'comment'.",
+          "description": "Optional schema.org description of the measured variable. Use this field for human-readable parameter definitions, explanations, method notes, provider comments, and unit provenance or display conventions. For example, explain here when the original source notation differs from the compact ODV unit label. This is the preferred place for such explanations instead of overloading unitText or creating custom additionalProperty entries such as 'comment'. The reference converter uses description for the ODV main-variable comment attribute, simplifying whitespace and replacing double quotes with single quotes.",
           "type": "string"
         },
         "additionalProperty": {
-          "description": "Per-column mapping metadata. Columns with role 'data' or 'meta' require targetColumn. Auxiliary columns with role 'quality' or 'standardDeviation' require relatedColumn and do not require targetColumn. Columns with role 'timeComponent' require dateTimeComponent and are used to assemble the optional ODV timestamp column yyyy-mm-ddThh:mm:ss.sss; targetColumn is not required for timeComponent columns.",
+          "description": "Per-column mapping metadata. Roles data and meta require targetColumn (known core metadata may infer the role and type). Roles quality and standardDeviation reference relatedColumn, generating QF and STANDARD_DEV columns adjacent to their parent, in relative JSON-LD order, only if mapped. Role timeComponent requires dateTimeComponent for timestamp assembly (planned in the reference converter). significantDigits is optional display precision metadata.",
           "type": "array",
           "minItems": 1,
           "items": {
@@ -814,7 +844,7 @@
       "additionalProperties": true
     },
     "ColumnAdditionalProperty": {
-      "description": "Per-column metadata expressed as schema.org PropertyValue. ODIS2ODV profile values include targetColumn, unit, unitID, dataType, role, qualityFlagScheme, relatedColumn, and dateTimeComponent. The compact ODV unit label is stored in unit; the corresponding human-readable unit name is stored in the parent ColumnMapping.unitText.",
+      "description": "Per-column metadata expressed as schema.org PropertyValue. ODIS2ODV profile values include targetColumn, unit, unitID, dataType, role, qualityFlagScheme, relatedColumn, dateTimeComponent, and significantDigits. The compact ODV unit label is stored in unit; the corresponding human-readable unit name is stored in the parent ColumnMapping.unitText.",
       "type": "object",
       "required": [
         "@type",
@@ -835,7 +865,8 @@
             "role",
             "qualityFlagScheme",
             "relatedColumn",
-            "dateTimeComponent"
+            "dateTimeComponent",
+            "significantDigits"
           ]
         },
         "value": {}
@@ -857,7 +888,7 @@
               "value": {
                 "type": "string",
                 "minLength": 1,
-                "description": "ODV output variable name without a unit suffix. Required core target variables are Longitude and Latitude. Cruise, Station, and yyyy-mm-ddThh:mm:ss.sss are strongly recommended where applicable. Type is optional."
+                "description": "Bare ODV target variable name, without a unit suffix. MUST be unique among explicit targetColumn values in the dataset regardless of role or unit (a cross-entry rule for converter-level validation). Longitude and Latitude are required. Cruise, Station, and yyyy-mm-ddThh:mm:ss.sss are strongly recommended where applicable. A Type mapping is optional because Type is generated when unmapped."
               }
             },
             "required": [
@@ -883,7 +914,8 @@
                 "enum": [
                   "Text",
                   "Number"
-                ]
+                ],
+                "description": "Ordinary per-column datatype: Text maps to INDEXED_TEXT; Number maps to FLOAT. Core ODV metadata types are inferred. The specially named timestamp needs no independent dataType or ODV variable definition."
               }
             },
             "required": [
@@ -913,7 +945,7 @@
                   "standardDeviation",
                   "timeComponent"
                 ],
-                "description": "Column role. Columns used to assemble an ODV timestamp use role=timeComponent; in that case dateTimeComponent is required and targetColumn is inferred as yyyy-mm-ddThh:mm:ss.sss."
+                "description": "Column role. Quality and standardDeviation map to QF and STANDARD_DEV and attach to the related main variable. Columns used to assemble an ODV timestamp use role=timeComponent; dateTimeComponent is required and targetColumn is inferred as yyyy-mm-ddThh:mm:ss.sss (assembly is planned in the reference converter)."
               }
             },
             "required": [
@@ -954,7 +986,7 @@
                   "OCEANSITES",
                   "IODE"
                 ],
-                "description": "ODV quality flag set name (QFSetName) defining the interpretation of quality flag values."
+                "description": "ODV quality flag set name (QFSetName) defining the interpretation of quality flag values. The scheme from the related quality column is written as qf_schema on the main-variable header definition; the reference converter defaults to ODV for a main variable without a mapped quality column. No quality column is generated by this default."
               }
             },
             "required": [
@@ -976,7 +1008,7 @@
           "then": {
             "properties": {
               "value": {
-                "description": "Exact targetColumn value of the measured variable to which this auxiliary column belongs. Do not use the original source-column name or a unit-qualified label.",
+                "description": "Exact targetColumn value of the main variable to which the auxiliary column belongs, not a source name or unit-qualified label. Multiple auxiliary roles may refer to the same target. Resolution is a cross-entry constraint for converter-level validation.",
                 "type": "string",
                 "minLength": 1
               }
@@ -1048,6 +1080,31 @@
           "if": {
             "properties": {
               "name": {
+                "const": "significantDigits"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647,
+                "description": "Optional ODV display precision: number of digits after the decimal point, written as significant_digits in the ODV variable definition. Does not round or truncate source values. Zero is valid and explicit values take precedence. If omitted, the reference converter uses 3 for FLOAT and 0 for text. The maximum matches the 32-bit signed integer range of the Qt/C++ converter."
+              }
+            },
+            "required": [
+              "value"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": {
                 "const": "unitID"
               }
             },
@@ -1072,5 +1129,6 @@
       ],
       "additionalProperties": true
     }
-  }
+  },
+  "description": "ODIS2ODV profile for deterministic ODV Generic Spreadsheet mapping. JSON Schema validates JSON-LD structure and controlled values; cross-entry relationships (including unique targetColumn names and primary-variable references) and source-data values require converter-level validation. The local C++/Qt reference converter implements the core mapping, header and auxiliary columns; timestamp assembly, time-zone conversion and fill-value normalization remain planned."
 }

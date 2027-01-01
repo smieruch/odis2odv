@@ -29,6 +29,14 @@ It uses:
 The profile targets data providers publishing CSV/TSV style tabular datasets and services that
 generate ODV-compatible outputs programmatically.
 
+**Reference implementation status (2027-01-01):** Local JSON-LD plus local
+delimited-table conversion, ODV header generation, station-type fallback,
+auxiliary-column attachment and an ODV test import are implemented. The profile
+also specifies features not yet implemented, notably timestamp assembly,
+time-zone conversion, missing-value normalization and full data validation.
+The normative mapping model is not limited to those features currently
+implemented by the reference converter.
+
 ---
 
 ## Design Goals
@@ -119,18 +127,20 @@ Examples:
 - `targetColumn`
 - `unit`
 - `unitID`
+- `significantDigits`
 - `role`
 - `qualityFlagScheme`
 - `relatedColumn`
 - `dataField`
 - `dataType`
+- `stationType`
 - `primaryVariableTargetColumn`
 - `columnSeparator`
 - `columnNameRow`
 - `dataStartRow`
-- `columnNameRow`
-- `dataStartRow`
 - `fillValue`
+- `timeZone`
+- `dateTimeComponent`
 
 This means ODIS2ODV is best described as **schema.org-based** and
 **schema.org-compatible**, using schema.org extension points rather than a custom
@@ -162,9 +172,11 @@ A conforming dataset MUST provide:
 - `@id`
 - `identifier`
 - `name`
+- `schemaVersion`
 - `distribution`
 - `distribution.contentUrl`
 - `variableMeasured`
+- `additionalProperty` with the required dataset-wide mapping properties
 
 A dataset-level `description` is strongly recommended for ODIS discovery.
 
@@ -182,16 +194,20 @@ The following ODV metadata columns are strongly recommended but not mandatory:
 The ODV time column is not mandatory,
 because ODV can handle datasets without timestamps.
 
-The ODV `Type` column is optional.
+An explicit source mapping to `Type` is optional. The converter SHALL emit
+a `Type` metadata column from the mapped source column, from the optional
+dataset-level `stationType` property, or from the fallback value `B` (see below).
 
-If present, `Type` is interpreted as metadata text.
+`Type` is interpreted as metadata text.
 
 Allowed source data values are:
 
 - `C` = CTD measurement
 - `B` = bottle measurement
 
-The converter SHOULD validate that no other values occur.
+Converter-level data validation SHOULD check that no other values occur.
+The reference convert command currently copies mapped values unchanged; the
+full validate command is planned.
 
 ---
 
@@ -250,13 +266,55 @@ Example:
 }
 ```
 
+#### stationType
+
+**Optional**
+
+Defines a dataset-wide default for the ODV `Type` metadata column.
+
+Allowed string values are:
+
+- `B` = bottle measurement
+- `C` = CTD measurement
+
+Example:
+
+```json
+{
+  "@type": "PropertyValue",
+  "name": "stationType",
+  "value": "C"
+}
+```
+
+If no source column is mapped to `Type`, the converter SHALL generate a
+`Type` column containing the specified `stationType` value for every
+observation. No corresponding entry in `variableMeasured` is required.
+
+If a source column is explicitly mapped to `Type` via `variableMeasured`,
+its values SHALL take precedence over `stationType`. This allows station
+types to vary between profiles within a dataset. The dataset-wide default
+is not used to replace missing or invalid values in a mapped source column.
+
+If neither a source column mapped to `Type` nor `stationType` is provided,
+the converter SHALL generate a constant `Type` column with value `B`.
+
+| Source column mapped to `Type` | `stationType` | ODV output |
+| --- | --- | --- |
+| Yes | Specified or omitted | Use source column values |
+| No | `B` or `C` | Generate a constant `Type` column |
+| No | Omitted | Generate a constant `Type` column with `B` |
+
 ---
 
 ## Conversion Hints
 
 ### primaryVariableTargetColumn
 
-Defines the ODV primary variable.
+Defines the ODV primary variable. It MUST reference an existing, unique
+`targetColumn` with `role = data`, without a unit suffix. The corresponding
+`DataVariable` definition has `is_primary_variable="T"`; other data variables
+have `is_primary_variable="F"`. This designation does not reorder the data columns.
 
 For profile datasets this is typically the vertical coordinate, for example
 pressure or depth.
@@ -338,9 +396,12 @@ The following dataset-level entries are required:
 - `dataType`
 - `primaryVariableTargetColumn`
 - `columnSeparator`
+- `columnNameRow`
+- `dataStartRow`
 
 The following dataset-level entries are optional:
 
+- `stationType`
 - `fillValue`
 - `timeZone`
 
@@ -353,6 +414,10 @@ zone and convert them to UTC before generating the ODV timestamp column (`yyyy-m
 
 If `timeZone` is omitted, the converter **SHALL** preserve the source timestamps without timezone
 conversion. In this case, the timezone of the timestamps is considered unknown.
+
+**Implementation note:** the current reference converter copies mapped timestamps
+and data values as supplied. Time-zone normalization and conversion of non-empty
+`fillValue` markers are profile features still to be implemented.
 
 ---
 
@@ -414,7 +479,11 @@ Within `Dataset.variableMeasured`, `name` is not merely a descriptive variable l
 ### description
 
 Use `PropertyValue.description` for human-readable variable definitions,
-comments, explanations, or method notes.
+comments, explanations, or method notes. The reference converter uses this
+property as the ODV variable-definition `comment`, simplifying whitespace
+and replacing double quotes with single quotes to preserve the attribute
+syntax. Auxiliary columns and the special timestamp do not get standalone
+variable definitions.
 
 ### unitText
 
@@ -475,11 +544,16 @@ Per-column conversion metadata is expressed through
 
 ### dataType
 
-Allowed values:
+Allowed values for ordinary variables (as defined by the JSON Schema):
 
 - `Text`
 - `Number`
-- `DateTime`
+
+The reference converter maps these values to `INDEXED_TEXT` and `FLOAT`,
+respectively. The special ODV timestamp is identified by its target-column
+name or by time-component mappings; it does not require an explicit
+per-column `dataType`. An independent DateTime-valued variable type is not
+currently supported by the schema or converter.
 
 ### role
 
@@ -507,6 +581,16 @@ Required for regular ODV data and metadata columns.
 
 It defines the ODV output variable name without a unit suffix. Units are described
 separately with `unit` and `unitID`.
+
+Each explicitly defined `targetColumn` MUST be unique across
+`Dataset.variableMeasured` within the dataset, regardless of role or unit.
+Two independent measurements of temperature, for example, require different
+target names. This is a cross-entry constraint for converter-level metadata
+validation; the JSON Schema alone does not enforce general uniqueness of
+nested target names.
+
+Auxiliary columns are not independent ODV variables and use `relatedColumn`
+instead. Multiple auxiliary columns may reference the same target.
 
 ### unit
 
@@ -574,22 +658,59 @@ The following target columns are strongly recommended but optional:
 - `Station`
 - `yyyy-mm-ddThh:mm:ss.sss`
 
-The following target column is optional:
+A source mapping for `Type` is optional. The output Type column is generated
+from the dataset-wide `stationType` or the default `B` if no mapping is supplied.
 
-- `Type`
+A mapped `Type` column takes precedence over the optional dataset-level
+`stationType` property.
 
 For `targetColumn = Type`, allowed source data values are:
 
 - `C` = CTD measurement
 - `B` = bottle measurement
 
-The converter SHOULD validate these values during data conversion.
+Converter-level data validation SHOULD check these values; the reference
+convert command currently copies them without per-value validation.
 
 For known ODV metadata target columns such as `Cruise`, `Station`,
 `Longitude`, `Latitude`,
 `yyyy-mm-ddThh:mm:ss.sss`, and `Type`, converters may infer `role = meta`
 and the appropriate datatype. Therefore `role` and `dataType` do not need to
 be repeated for these known ODV columns.
+
+### significantDigits
+
+**Optional**
+
+Defines the display precision of a numeric ODV variable. It is encoded as a
+`PropertyValue` in `Dataset.variableMeasured[].additionalProperty`.
+
+The value MUST be a non-negative integer (0 to 2147483647, matching the
+32-bit signed integer range used by the Qt/C++ converter).
+
+Example:
+
+```json
+{
+  "@type": "PropertyValue",
+  "name": "significantDigits",
+  "value": 3
+}
+```
+
+Despite the name, this ODV-specific property specifies the number of digits
+after the decimal point, rather than the total number of significant figures.
+For example, the numeric value `13.873` is displayed as `13.873` with a value
+of `3`, as `13.87` with `2`, or as `13.9` with `1`. A value of `0` specifies
+zero decimal places and is distinct from an omitted property.
+
+When specified, the converter SHALL map this value to the `significant_digits`
+attribute of the corresponding ODV variable definition. This property controls
+display precision only. The converter MUST NOT round or truncate the source
+numeric values based on `significantDigits`.
+
+When omitted, the reference converter uses a deterministic default of
+3 for `FLOAT` and 0 for text variables. Explicit values take precedence.
 
 ### relatedColumn
 
@@ -599,6 +720,15 @@ Required for auxiliary columns with `role = quality` or `role = standardDeviatio
 variable to which the auxiliary column belongs.
 
 It MUST refer to the `targetColumn` value, not to the original source column name or to a unit-qualified label.
+
+The corresponding auxiliary column SHALL immediately follow its main
+variable in the output (together with any other auxiliary columns for
+that variable). `role = quality` generates the column label `QF`;
+`role = standardDeviation` generates `STANDARD_DEV`. When both are
+mapped, either relative order is allowed; the reference converter preserves
+their relative JSON-LD order. No auxiliary column is generated if it is
+not mapped. Repeated auxiliary labels for different target variables
+are permitted.
 
 Example:
 
@@ -633,6 +763,11 @@ It contains an ODV-supported quality flag set name, for example:
 - `QARTOD`
 - `PANGAEA`
 
+The scheme is written as `qf_schema` in the header definition of the main
+variable referenced by `relatedColumn`, not in a separate QF definition.
+The reference converter writes the default `ODV` scheme for main variables
+with no mapped quality column. This default does not create a QF column.
+
 ---
 
 
@@ -654,6 +789,10 @@ the converter infers:
 Therefore these properties do not need to be provided in the JSON-LD mapping.
 
 ## Timestamp Assembly from Separate Columns
+
+**Profile feature; planned in the reference implementation.** Direct mapping
+of an existing timestamp is implemented. Assembly from the components
+described below and time-zone conversion are not yet implemented.
 
 Many provider tables do not contain a single ISO 8601 timestamp column.
 Instead, time information may be stored in separate columns such as:
@@ -788,8 +927,12 @@ SHOULD use the direct mapping and do not need time-component assembly.
 }
 ```
 
-Auxiliary columns do not require `targetColumn` because their relationship to the
-measured variable is expressed through `relatedColumn`.
+Auxiliary columns do not have their own ODV variable definitions because their
+relationship to the measured variable is expressed through `relatedColumn`.
+For a temperature variable, the table can therefore contain
+`Temperature [degC]`, `QF`, `STANDARD_DEV`, in that order or with the
+two auxiliary columns reversed. Only the main temperature variable receives
+a `DataVariable` definition.
 
 ---
 
@@ -802,9 +945,11 @@ It can validate values that are present in the JSON-LD document, for example:
 
 - `dataField`
 - `dataType`
+- `stationType`
 - `role`
 - `qualityFlagScheme`
 - `dateTimeComponent`
+- `significantDigits`
 - `targetColumn`
 
 It cannot validate values that occur only in the source data table, for example:
@@ -814,7 +959,10 @@ It cannot validate values that occur only in the source data table, for example:
 - timestamp component formats
 - quality flag values
 
-These checks are part of converter-level data validation.
+These checks are part of converter-level data validation. The reference
+converter currently checks basic conversion structure, but systematic
+metadata and source-value validation in the dedicated `validate` command
+is not implemented yet.
 
 ---
 
@@ -825,6 +973,10 @@ These checks are part of converter-level data validation.
 ODIS2ODV assumes that the source dataset is represented as a
 rectangular, column-oriented table in which each row corresponds to
 one observation.
+
+The current reference implementation accepts simple delimited records
+without a full quoted-field CSV parser. General CSV quoting, delimiters inside
+quoted values and multiline records need additional support.
 
 Rows belonging to the same logical observation unit SHALL appear as
 one contiguous block in the source table.
@@ -841,7 +993,8 @@ explicitly requested.
 A converter SHOULD:
 
 1. Validate JSON-LD against the ODIS2ODV JSON Schema
-2. Read the source file from `distribution.contentUrl`
+2. Read the source file from `distribution.contentUrl` or a caller-supplied
+   local file (the reference implementation currently requires the latter)
 3. Apply dataset parsing metadata:
    - read column names from the 1-based `columnNameRow`
    - begin reading observations at the 1-based `dataStartRow`
@@ -855,13 +1008,91 @@ A converter SHOULD:
    columns using `dateTimeComponent`; `targetColumn` is inferred for these columns
 7. Attach auxiliary columns with `role = quality` or `role = standardDeviation` to their
    `relatedColumn`
-8. Apply ODV-specific requirements
-9. Emit an ODV Generic Spreadsheet
+8. Apply ODV-specific requirements, including generating `Type` from `stationType`
+   (or B when omitted) only if no source column is mapped to `Type`, and applying
+   `significantDigits` as display metadata without rounding source values
+9. Emit an ODV Generic Spreadsheet using the output structure below.
+
+This processing model describes the full profile; not all steps are implemented
+in the current reference converter.
 
 The converter MUST NOT rely on provider-specific APIs, web pages, or hidden
 conventions. Provider-specific enrichment may happen before conversion, but the
 resulting JSON-LD document MUST contain all information required for
 deterministic conversion.
+
+---
+
+## ODV output structure and header mapping
+
+The reference converter generates a UTF-8, tab-separated ODV Generic
+Spreadsheet (header version `ODV Spreadsheet V4.8`). The global header
+declares `Encoding`, `Version`, `DataField` and `DataType`. The output
+also contains `MetaVariable` and `DataVariable` definitions, followed
+by the table header and data records. Comment-only separator lines
+(`//`) separate these sections.
+
+### Column order
+
+The reference converter uses a deterministic order:
+
+1. Known core metadata: Cruise, Station, Type, yyyy-mm-ddThh:mm:ss.sss,
+   Longitude, Latitude (when applicable).
+2. Other metadata variables, in `variableMeasured` order.
+3. Data variables, in `variableMeasured` order.
+
+Each related variable's auxiliary columns are attached directly after it,
+preserving their relative JSON-LD order. Other source columns are ignored
+for output. Observation order is preserved.
+
+### Core metadata definitions
+
+| targetColumn | var_type | value_type |
+| --- | --- | --- |
+| Cruise | METACRUISE | INDEXED_TEXT |
+| Station | METASTATION | TEXT:21 |
+| Type | METATYPE | TEXT:2 |
+| Longitude | METALONGITUDE | FLOAT |
+| Latitude | METALATITUDE | FLOAT |
+| Project Name | METAPROJECT | Determined from dataType |
+| Other metadata | METABASIC | Determined from dataType |
+
+The five core entries in the table (Cruise, Station, Type, Longitude, Latitude)
+have inferred types. Project Name is a recognized ODV metadata kind but still
+requires its explicit `role` and `dataType` in the current profile mapping.
+The special timestamp column has no standalone `MetaVariable` definition.
+`TEXT:21` for Station and `TEXT:2` for Type are current reference-writer
+choices, not new JSON-LD fields; general text-length handling remains open.
+
+The main-variable label is `targetColumn [unit]` when a unit is supplied,
+otherwise just `targetColumn`. The same label is used in the variable
+definition and table header. `Number` maps to FLOAT and `Text` to
+INDEXED_TEXT where no core override applies.
+
+### Variable-definition attributes
+
+MetaVariable definitions contain `label`, `var_type`, `value_type`,
+`qf_schema`, `significant_digits` and `comment`.
+
+DataVariable definitions contain `label`, `value_type`, `qf_schema`,
+`significant_digits`, `is_primary_variable`, `comment` and `key_variable`.
+The corresponding `primaryVariableTargetColumn` is marked T, all other
+data variables F. The `key_variable` attribute is empty in the reference
+implementation; assignment to ODV's semantic key-variable catalogue is
+intentionally deferred.
+
+Quality flags and standard deviations do not get their own variable
+definitions. The main-variable definitions follow the actual order of their
+corresponding table columns for readability.
+
+### Implementation considerations
+
+The converter resolves source-column indices and prepares its output-column
+list once when reading the source header. Data rows are processed and written
+individually, so memory consumption does not scale with the number of source
+records. A virtual source column is used for generated station type: its value
+is appended to each parsed row before applying the common index-based mapping.
+The reference writer uses `QSaveFile` for commit-on-success output.
 
 ---
 
@@ -874,6 +1105,15 @@ Validation requires:
 - presence of required schema.org metadata
 - deterministic column mappings
 - valid auxiliary-column relationships
+- an existing primary data variable and unique explicit targetColumn values
+
+The JSON Schema checks the structure and allowed values it can express.
+Cross-entry constraints and source records must be checked separately. The
+schema is not a substitute for the planned reference-converter validate
+command; it also does not currently enforce every profile requirement
+(e.g. presence of schemaVersion, dataset-level additionalProperty, or
+qualityFlagScheme on every quality column). Providers should supply these
+properties according to the profile.
 
 Recommended command:
 
@@ -895,7 +1135,13 @@ Recommended command:
   Valid example datasets
 
 - `tools/`  
-  Validation and conversion utilities
+  Validation utilities
+
+- `converter/odisodv/`  
+  C++/Qt reference converter
+
+- `DEVELOPMENT_NOTES.md`  
+  Progress, architecture and planned work
 
 ---
 
@@ -907,6 +1153,7 @@ Future extensions may support:
 - unit conversion rules
 - additional source formats
 - additional auxiliary-column roles
+- explicit ODV key-variable associations
 
 Extensions MUST preserve existing semantics.
 

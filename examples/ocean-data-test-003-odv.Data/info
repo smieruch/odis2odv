@@ -1,0 +1,17 @@
+	-----File Import Start
+	
+	>>Collection:	/home/smieruch/GitHub/odis2odv/examples/ocean-data-test-003-odv
+	
+	Variables:
+		1: Pressure [dbar]	Sea pressure of the profile observation. The original source unit is decibar
+		2: Temperature [degC]	Sea water temperature. The original source unit is degrees Celsius
+		3: Practical Salinity [psu]	Practical salinity of the profile observation. The original source unit is practical salinity units
+	
+	ADD file: /home/smieruch/GitHub/odis2odv/examples/ocean-data-test-003-odv.txt
+	1 station(s) processed successfully; 0 station(s) failed.
+	
+	
+	-----File Import End
+	
+	
+	IMPORT FILE SUMMARY: Total=1	Used=1	Errors=0	Warnings=0

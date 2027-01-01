@@ -45,6 +45,11 @@
     },
     {
       "@type": "PropertyValue",
+      "name": "stationType",
+      "value": "C"
+    },
+    {
+      "@type": "PropertyValue",
       "name": "columnSeparator",
       "value": "\t"
     },
@@ -262,7 +267,7 @@
 	{
           "@type": "PropertyValue",
           "name": "significantDigits",
-          "value": "3"
+          "value": 3
         }      
       ]
     },
